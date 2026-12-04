@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Syntax-check PHP files
+        run: |
+          status=0
+          for f in $(git ls-files '*.php' | grep -v -E '^(phpmailer|assets)/'); do
+            php -l "$f" || status=1
+          done
+          exit $status

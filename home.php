@@ -19,7 +19,7 @@ curl_setopt_array($curl, [
 	CURLOPT_CUSTOMREQUEST => "GET",
 	CURLOPT_HTTPHEADER => [
 		"X-RapidAPI-Host: quotes15.p.rapidapi.com",
-		"X-RapidAPI-Key: 83896e3ec8msh72aeddc177b6912p1ef602jsnbb768a8686c0"
+		"X-RapidAPI-Key: " . getenv('RAPIDAPI_KEY')
 	],
 ]);
 
