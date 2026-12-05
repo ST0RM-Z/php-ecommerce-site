@@ -1,0 +1,6 @@
+# Findings in old commits only; the current code no longer contains them.
+# Approved by the repo owner (2026-12-05). The RapidAPI key is being rotated.
+# The reCAPTCHA site key is public by design.
+c942237a3adef429fb0e0a08ea4b29839e38e445:home.php:rapidapi-access-token:22
+f0b62d525c3fbd92182eba126726e62f870d10e3:login.php:generic-api-key:55
+89d70adb594b914abc27f41c866fde0dab1a6937:login.php:generic-api-key:40
