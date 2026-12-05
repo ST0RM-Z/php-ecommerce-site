@@ -20,24 +20,31 @@ require 'phpmailer/src/SMTP.php';
 //Create an instance; passing `true` enables exceptions
 $mail = new PHPMailer(true);
 
+if (!getenv('SMTP_USER') || !getenv('SMTP_PASSWORD')) {
+    error_log('Contact form: SMTP_USER / SMTP_PASSWORD are not set');
+    echo 'Message could not be sent: email is not configured on this server.';
+    return;
+}
+
 try {
     //Server settings
    // $mail->SMTPDebug = SMTP::DEBUG_SERVER;                      //Enable verbose debug output
     $mail->isSMTP();                                            //Send using SMTP
-    $mail->Host       = 'smtp.gmail.com';                     //Set the SMTP server to send through
+    $mail->Host       = getenv('SMTP_HOST') ?: 'smtp.gmail.com';                     //Set the SMTP server to send through
     $mail->SMTPAuth   = true;                                   //Enable SMTP authentication
-    $mail->Username   = 'savanuser123@gmail.com';                     //SMTP username
-    $mail->Password   = 'hcglhiiaisufqctf';                               //SMTP password
+    $mail->Username   = getenv('SMTP_USER');                     //SMTP username
+    $mail->Password   = getenv('SMTP_PASSWORD');                               //SMTP password
     $mail->SMTPSecure = 'tls';            //Enable implicit TLS encryption
-    $mail->Port       = 587;                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
+    $mail->Port       = (int) (getenv('SMTP_PORT') ?: 587);                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
 
     //Recipients
-    $mail->setFrom('savanuser123@gmail.com', 'Savan');
-    $mail->addAddress($email, $name);     //Add a recipient
-    $mail->addAddress('ellen@example.com');               //Name is optional
-    $mail->addReplyTo('info@example.com', 'Information');
-    $mail->addCC('cc@example.com');
-    $mail->addBCC('bcc@example.com');
+    // Sender and inbox come from the environment; nothing is hardcoded.
+    $mail->setFrom(getenv('SMTP_FROM') ?: getenv('SMTP_USER'), getenv('SMTP_FROM_NAME') ?: 'Website');
+    $mail->addAddress($email, $name);     //Confirmation copy to the visitor
+    if (getenv('CONTACT_TO')) {
+        $mail->addAddress(getenv('CONTACT_TO'));   //Site owner's inbox
+    }
+    $mail->addReplyTo($email, $name);
 
     //Attachments
    // $mail->addAttachment('/var/tmp/file.tar.gz');         //Add attachments
